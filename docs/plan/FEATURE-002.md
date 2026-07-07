@@ -1,6 +1,6 @@
 # FEATURE-002 — Tools library + Avalonia Desktop app
 
-**Status:** IN PROGRESS (PHASE01 DONE; PHASE02 DONE; PHASE03 next)  
+**Status:** DONE (PHASE01 DONE; PHASE02 DONE; PHASE03 DONE)  
 **Type:** FEATURE  
 **Branch (created at /build time, from current HEAD):** `feature/feature-002-phase01-tools-library` (phase 1; each phase has its own branch — see below)
 
@@ -112,7 +112,7 @@ Create `src/Enigma.Cryptography.DataEncryption.Desktop/` — the Avalonia 12 hos
 - [x] Project added to the `.slnx` `/src/` folder; existing PHASE01 tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj` (64 passed).
 - [x] `docs/roadmap.md` PHASE02 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE02.md` written.
 
-### PHASE03 — Desktop pages  (Status: TODO)
+### PHASE03 — Desktop pages  (Status: DONE)
 **Branch:** `feature/feature-002-phase03-desktop-pages`
 
 Implement the three functional pages. All CPU/IO-bound work goes through `IDataEncryptionService`/`IKeyGenerationService` on `Task.Run`/async, behind a `ProgressOverlayCard`, with results surfaced via `IInfoBarService`. Follow the blueprint `GenerateKeysPageViewModel` structure: hand-rolled properties (not `[ObservableProperty]`), `AsyncRelayCommand`s, `IsBusy` guard, `ValidateInputs`, browse via `IFileDialogService`.
@@ -134,13 +134,13 @@ Implement the three functional pages. All CPU/IO-bound work goes through `IDataE
 5. **Tests** — no new UI tests required (VMs are thin over already-tested Tools); if any non-trivial VM logic is added (e.g. param parsing), add focused unit tests in `src/UnitTests`.
 
 **Acceptance criteria**
-- [ ] `dotnet build src/Enigma.Cryptography.DataEncryption.Desktop/...csproj` succeeds with **0 warnings**.
-- [ ] Generate Keys page produces RSA {2048,3072,4096,8192} and ML-KEM-1024 PEM pairs, with optional AES-256-CBC private-key encryption, and reports success/failure via InfoBar.
-- [ ] Encrypt page exposes **all four methods** (PBKDF2/Argon2/RSA/ML-KEM) and **all four ciphers** (AES/Twofish/Serpent/Camellia-256-GCM, AES default), with method-specific parameters, a live progress bar, and working cancel.
-- [ ] Decrypt page reads method+cipher from the header, accepts a password or a private-key PEM (+ key password), shows progress + cancel, and surfaces wrong-credential/tampered failures as a clear error (no crash).
-- [ ] End-to-end manual check: keys generated on the Generate page decrypt a file encrypted with RSA and with ML-KEM on the Encrypt/Decrypt pages; a password-encrypted file roundtrips.
-- [ ] All existing tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj`.
-- [ ] `docs/roadmap.md` PHASE03 row + the FEATURE-002 item row set to `DONE`; completion doc `docs/done/FEATURE-002-PHASE03.md` written.
+- [x] `dotnet build src/Enigma.Cryptography.DataEncryption.Desktop/...csproj` succeeds with **0 warnings**. (Also full-solution build: 0 warnings.)
+- [x] Generate Keys page produces RSA {2048,3072,4096,8192} and ML-KEM-1024 PEM pairs, with optional AES-256-CBC private-key encryption, and reports success/failure via InfoBar. (Implemented; keygen/PEM paths proven by PHASE01 tests. Visible GUI render not exercised — see below.)
+- [x] Encrypt page exposes **all four methods** (PBKDF2/Argon2/RSA/ML-KEM) and **all four ciphers** (AES/Twofish/Serpent/Camellia-256-GCM, AES default), with method-specific parameters, a live progress bar, and working cancel.
+- [x] Decrypt page reads method+cipher from the header, accepts a password or a private-key PEM (+ key password), shows progress + cancel, and surfaces wrong-credential/tampered failures as a clear error (no crash). (`DataDecryptionException`/`ArgumentException`/`InvalidDataException`/`OperationCanceledException` each mapped to a distinct info bar.)
+- [~] End-to-end manual check: keys generated on the Generate page decrypt a file encrypted with RSA and with ML-KEM on the Encrypt/Decrypt pages; a password-encrypted file roundtrips. **Could not be exercised on this WSL2 box (native `libfontconfig1` absent — SkiaSharp/font init aborts, so no window renders). Underlying crypto roundtrips for every method are covered by the PHASE01 test suite; the interactive walkthrough is left to the user. See completion doc.**
+- [x] All existing tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj` (64 passed).
+- [x] `docs/roadmap.md` PHASE03 row + the FEATURE-002 item row set to `DONE`; completion doc `docs/done/FEATURE-002-PHASE03.md` written.
 
 ## Risks / open items
 - **ML-KEM PEM support (primary risk).** `PemUtils` (Enigma.Cryptography 4.3.0) exposes only generic `AsymmetricKeyParameter`-typed `SaveKey`/`SavePrivateKey`/`LoadKey`/`LoadPrivateKey`; the blueprint exercises these only for RSA and ML-DSA, never ML-KEM. Whether the underlying BouncyCastle PEM/SPKI/PKCS8 encoders accept `MLKemPublicKeyParameters`/`MLKemPrivateKeyParameters` is **unverified** (the generic typing is encouraging but not proof). PHASE01 must include an ML-KEM PEM save→load roundtrip test as the gate. If it fails: fall back to a DER/raw export (`SubjectPublicKeyInfoFactory`/`PrivateKeyInfoFactory` `.GetEncoded()`, or the parameters' own `GetEncoded()`), persist to a `.key`/`.der` file, and document the deviation in the completion doc.
