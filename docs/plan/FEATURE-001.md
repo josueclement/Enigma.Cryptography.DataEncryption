@@ -1,6 +1,6 @@
 # FEATURE-001 — Adopt solution standard (src/ layout, .slnx, csproj modernization)
 
-**Status:** TODO  
+**Status:** DONE  
 **Type:** FEATURE  
 **Branch (created at /build time, from current HEAD):** `feature/feature-001-solution-restructure`
 

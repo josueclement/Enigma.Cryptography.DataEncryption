@@ -4,7 +4,7 @@ Persistent registry of every tracked work item. Status vocabulary: `TODO`, `IN P
 
 | ID          | Title                                             | Status | Plan                     |
 |-------------|---------------------------------------------------|--------|--------------------------|
-| FEATURE-001 | Adopt solution standard (src/ + .slnx + modernize)| TODO   | docs/plan/FEATURE-001.md |
+| FEATURE-001 | Adopt solution standard (src/ + .slnx + modernize)| DONE   | docs/plan/FEATURE-001.md |
 | FEATURE-002 | Tools library + Avalonia Desktop app              | TODO   | docs/plan/FEATURE-002.md |
 | - PHASE01   | Tools library                                     | TODO   | (in FEATURE-002.md)      |
 | - PHASE02   | Desktop shell                                     | TODO   | (in FEATURE-002.md)      |

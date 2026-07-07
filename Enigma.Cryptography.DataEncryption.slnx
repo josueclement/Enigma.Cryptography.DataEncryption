@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj" />
+    <Project Path="src/UnitTests/UnitTests.csproj" />
+  </Folder>
+</Solution>
