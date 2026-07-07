@@ -1,6 +1,6 @@
 # FEATURE-002 — Tools library + Avalonia Desktop app
 
-**Status:** TODO  
+**Status:** IN PROGRESS (PHASE01 DONE; PHASE02 next)  
 **Type:** FEATURE  
 **Branch (created at /build time, from current HEAD):** `feature/feature-002-phase01-tools-library` (phase 1; each phase has its own branch — see below)
 
@@ -34,7 +34,7 @@ Defined in PHASE01 and consumed verbatim by the Desktop pages and the CLI. Names
 
 ## Phases
 
-### PHASE01 — Tools library  (Status: TODO)
+### PHASE01 — Tools library  (Status: DONE)
 **Branch:** `feature/feature-002-phase01-tools-library`
 
 Create `src/Enigma.Cryptography.DataEncryption.Tools/` — an internal, non-packable orchestration layer consumed by the Desktop app (PHASE02) and the CLI (FEATURE-003). Modeled on `src/Enigma.LicenseManager.Tools`.
@@ -70,14 +70,14 @@ Create `src/Enigma.Cryptography.DataEncryption.Tools/` — an internal, non-pack
 7. **Unit tests** in `src/UnitTests` (xUnit v3): keygen + PEM roundtrip for RSA (2048 minimum) and ML-KEM-1024, unencrypted and password-encrypted private keys; encrypt→decrypt file roundtrip for each of the four methods against at least one cipher, plus one test covering a non-AES cipher; a wrong-password/wrong-key decrypt test asserting `DataDecryptionException`. **ML-KEM PEM roundtrip test is the gate for the risk below.**
 
 **Acceptance criteria**
-- [ ] `dotnet build src/Enigma.Cryptography.DataEncryption.Tools/Enigma.Cryptography.DataEncryption.Tools.csproj` succeeds with **0 warnings** (TreatWarningsAsErrors).
-- [ ] `IKeyGenerationService` generates RSA {2048,3072,4096,8192} and ML-KEM-1024 pairs and exposes the pinned load/save/generate-and-save signatures; `IDataEncryptionService` exposes the unified `EncryptFileAsync`/`DecryptFileAsync` facade, the four granular encrypt methods, and header-driven decrypt.
-- [ ] `DataDecryptionException` is defined and thrown for wrong-credential / tampered-payload failures; `InvalidDataException`/`ArgumentException`/`OperationCanceledException` propagate unwrapped. `DefaultPbkdf2Iterations` constant defined.
-- [ ] `AddDataEncryptionTools()` lives in `Microsoft.Extensions.DependencyInjection` and registers both services.
-- [ ] Tests pass via `dotnet run --project src/UnitTests/UnitTests.csproj`, including: keygen+PEM roundtrip (RSA + ML-KEM, plain + encrypted private key), encrypt/decrypt roundtrip per method, and a wrong-credential test asserting `DataDecryptionException`.
-- [ ] The project is added to the `.slnx` `/src/` folder.
-- [ ] ML-KEM PEM support is either proven by a passing roundtrip test OR the DER/raw fallback (see Risks) is implemented and covered by tests, with the chosen path documented in the completion doc.
-- [ ] `docs/roadmap.md` PHASE01 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE01.md` written.
+- [x] `dotnet build src/Enigma.Cryptography.DataEncryption.Tools/Enigma.Cryptography.DataEncryption.Tools.csproj` succeeds with **0 warnings** (TreatWarningsAsErrors).
+- [x] `IKeyGenerationService` generates RSA {2048,3072,4096,8192} and ML-KEM-1024 pairs and exposes the pinned load/save/generate-and-save signatures; `IDataEncryptionService` exposes the unified `EncryptFileAsync`/`DecryptFileAsync` facade, the four granular encrypt methods, and header-driven decrypt.
+- [x] `DataDecryptionException` is defined and thrown for wrong-credential / tampered-payload failures; `InvalidDataException`/`ArgumentException`/`OperationCanceledException` propagate unwrapped. `DefaultPbkdf2Iterations` constant defined.
+- [x] `AddDataEncryptionTools()` lives in `Microsoft.Extensions.DependencyInjection` and registers both services.
+- [x] Tests pass via `dotnet run --project src/UnitTests/UnitTests.csproj`, including: keygen+PEM roundtrip (RSA + ML-KEM, plain + encrypted private key), encrypt/decrypt roundtrip per method, and a wrong-credential test asserting `DataDecryptionException`.
+- [x] The project is added to the `.slnx` `/src/` folder.
+- [x] ML-KEM PEM support is either proven by a passing roundtrip test OR the DER/raw fallback (see Risks) is implemented and covered by tests, with the chosen path documented in the completion doc. **(Proven — standard `PemUtils` PEM path works for ML-KEM-1024; no DER fallback needed.)**
+- [x] `docs/roadmap.md` PHASE01 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE01.md` written.
 
 ### PHASE02 — Desktop shell  (Status: TODO)
 **Branch:** `feature/feature-002-phase02-desktop-shell`

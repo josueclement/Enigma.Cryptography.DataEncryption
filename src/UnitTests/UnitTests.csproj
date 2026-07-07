@@ -10,9 +10,11 @@
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="3.2.2" />
     <PackageReference Include="Enigma.Cryptography" Version="4.3.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.8" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Enigma.Cryptography.DataEncryption\Enigma.Cryptography.DataEncryption.csproj" />
+    <ProjectReference Include="..\Enigma.Cryptography.DataEncryption.Tools\Enigma.Cryptography.DataEncryption.Tools.csproj" />
   </ItemGroup>
 </Project>
