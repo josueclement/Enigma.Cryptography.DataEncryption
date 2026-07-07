@@ -1,6 +1,6 @@
 # FEATURE-002 — Tools library + Avalonia Desktop app
 
-**Status:** IN PROGRESS (PHASE01 DONE; PHASE02 next)  
+**Status:** IN PROGRESS (PHASE01 DONE; PHASE02 DONE; PHASE03 next)  
 **Type:** FEATURE  
 **Branch (created at /build time, from current HEAD):** `feature/feature-002-phase01-tools-library` (phase 1; each phase has its own branch — see below)
 
@@ -79,7 +79,7 @@ Create `src/Enigma.Cryptography.DataEncryption.Tools/` — an internal, non-pack
 - [x] ML-KEM PEM support is either proven by a passing roundtrip test OR the DER/raw fallback (see Risks) is implemented and covered by tests, with the chosen path documented in the completion doc. **(Proven — standard `PemUtils` PEM path works for ML-KEM-1024; no DER fallback needed.)**
 - [x] `docs/roadmap.md` PHASE01 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE01.md` written.
 
-### PHASE02 — Desktop shell  (Status: TODO)
+### PHASE02 — Desktop shell  (Status: DONE)
 **Branch:** `feature/feature-002-phase02-desktop-shell`
 
 Create `src/Enigma.Cryptography.DataEncryption.Desktop/` — the Avalonia 12 host, DI wiring, Carbon shell, config, and empty page placeholders. Modeled on `src/Enigma.LicenseManager.Desktop`.
@@ -104,13 +104,13 @@ Create `src/Enigma.Cryptography.DataEncryption.Desktop/` — the Avalonia 12 hos
 12. **`NLog.config`** — copy from the blueprint.
 
 **Acceptance criteria**
-- [ ] `dotnet build src/Enigma.Cryptography.DataEncryption.Desktop/...csproj` succeeds with **0 warnings**.
-- [ ] App launches, shows the Carbon NavigationView with three nav items and a working theme toggle that persists to the per-user config under `SpecialFolder.ApplicationData/EnigmaDataEncryption/config.json`.
-- [ ] IHost is built and started in `Program.cs` before `BuildAvaloniaApp()`; `App.axaml.cs` resolves from `Program.AppHost.Services` and registers all Carbon hosts + storage provider.
-- [ ] `AddDataEncryptionTools()` is invoked in the host and the Tools services are resolvable from the container.
-- [ ] Views are transient, page VMs singleton; compiled bindings (`x:DataType`) used on all axaml.
-- [ ] Project added to the `.slnx` `/src/` folder; existing PHASE01 tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj`.
-- [ ] `docs/roadmap.md` PHASE02 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE02.md` written.
+- [x] `dotnet build src/Enigma.Cryptography.DataEncryption.Desktop/...csproj` succeeds with **0 warnings**. (Also full-solution build: 0 warnings.)
+- [~] App launches, shows the Carbon NavigationView with three nav items and a working theme toggle that persists to the per-user config under `SpecialFolder.ApplicationData/EnigmaDataEncryption/config.json`. **Host boot + config bootstrap verified at runtime; visible GUI render could not be exercised on this WSL2 box (native `libfontconfig1` absent — SkiaSharp init aborts). Manual visual check left to the user; see completion doc.**
+- [x] IHost is built and started in `Program.cs` before `BuildAvaloniaApp()`; `App.axaml.cs` resolves from `Program.AppHost.Services` and registers all Carbon hosts + storage provider. **(Host start proven by NLog `Hosting started`; App-side host registration is a faithful port of the working blueprint.)**
+- [x] `AddDataEncryptionTools()` is invoked in the host and the Tools services are resolvable from the container.
+- [x] Views are transient, page VMs singleton; compiled bindings (`x:DataType`) used on all axaml.
+- [x] Project added to the `.slnx` `/src/` folder; existing PHASE01 tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj` (64 passed).
+- [x] `docs/roadmap.md` PHASE02 row set to `DONE` and completion doc `docs/done/FEATURE-002-PHASE02.md` written.
 
 ### PHASE03 — Desktop pages  (Status: TODO)
 **Branch:** `feature/feature-002-phase03-desktop-pages`

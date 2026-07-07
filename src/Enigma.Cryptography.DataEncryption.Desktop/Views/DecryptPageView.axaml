@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.DataEncryption.Desktop.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+             x:Class="Enigma.Cryptography.DataEncryption.Desktop.Views.DecryptPageView"
+             x:DataType="vm:DecryptPageViewModel">
+
+  <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+    <TextBlock Text="Decrypt" FontSize="24" FontWeight="SemiBold" />
+    <TextBlock Text="Decrypt a file; method and cipher are read from the header. (Coming in PHASE03.)"
+               Opacity="0.7" TextWrapping="Wrap" />
+  </StackPanel>
+</UserControl>
