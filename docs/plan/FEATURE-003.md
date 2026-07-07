@@ -1,6 +1,6 @@
 # FEATURE-003 — CLI app
 
-**Status:** TODO  
+**Status:** DONE  
 **Type:** FEATURE  
 **Branch (created at /build time, from current HEAD):** `feature/feature-003-cli-app`
 
@@ -149,16 +149,16 @@ Catch order per decrypt handler: `catch (DataDecryptionException) → Decryption
 Portable code only: file paths from arguments, `Console`/`Console.Error`, no Windows-only APIs. No hard-coded `~/.config`; the CLI is stateless (no config file) — all paths come from options.
 
 ## Acceptance criteria
-- [ ] `src/Enigma.Cryptography.DataEncryption.Cli` project exists with the csproj settings above (`net10.0`, `Exe`, `AssemblyName=enigma-encrypt`, `RootNamespace=Enigma.Cryptography.DataEncryption.Cli`, `IsPackable=false`, `System.CommandLine 2.0.9`, `Microsoft.Extensions.Hosting 10.0.9`) and is added to the `.slnx` under `/src/`.
-- [ ] Solution builds with **0 warnings** (`TreatWarningsAsErrors=true`); `dotnet build src/Enigma.Cryptography.DataEncryption.Cli/Enigma.Cryptography.DataEncryption.Cli.csproj` succeeds.
-- [ ] All existing tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj` (xUnit v3, not `dotnet test`).
-- [ ] `enigma-encrypt --help`, `keygen --help`, `encrypt --help`, `decrypt --help` render the documented option sets; `keygen`/`encrypt` reject invalid `--algorithm`/`--method`/`--cipher`/`--rsa-size` tokens via `AcceptOnlyFromAmong`.
-- [ ] End-to-end from the shell (built `enigma-encrypt` binary): a **password method** roundtrip — `encrypt --method pbkdf2 --in <plain> --out <enc> --password <pw>` then `decrypt --in <enc> --out <dec> --password <pw>` — produces `<dec>` byte-identical to `<plain>` and both commands exit `0`.
-- [ ] End-to-end from the shell for a **key method** — `keygen --algorithm rsa --rsa-size 3072 --public pub.pem --private priv.pem` (exit `0`), then `encrypt --method rsa --key pub.pem --in <plain> --out <enc>` and `decrypt --key priv.pem --in <enc> --out <dec>` — roundtrips byte-identically, both exit `0`. (ML-KEM if PEM support confirmed in PHASE01; otherwise document the fallback.)
-- [ ] Exit codes verified: success `0`; wrong password / wrong private key / a byte-corrupted ciphertext on `decrypt` returns `1` (via `DataDecryptionException`); a missing input file or an unsupported/corrupt header returns `2`; missing method-specific credential (`--password` for pbkdf2/argon2, `--key` for rsa/ml-kem) returns `2`.
-- [ ] CLI contains no cryptographic or PEM logic — only parsing, console output, and exit-code mapping over Tools (`IKeyGenerationService` / `IDataEncryptionService`).
-- [ ] README documents `enigma-encrypt` usage and per-RID `dotnet publish` for win-x64 / linux-x64 / osx-arm64.
-- [ ] `docs/roadmap.md` FEATURE-003 row set to `DONE` and completion doc `docs/done/FEATURE-003.md` written.
+- [x] `src/Enigma.Cryptography.DataEncryption.Cli` project exists with the csproj settings above (`net10.0`, `Exe`, `AssemblyName=enigma-encrypt`, `RootNamespace=Enigma.Cryptography.DataEncryption.Cli`, `IsPackable=false`, `System.CommandLine 2.0.9`, `Microsoft.Extensions.Hosting 10.0.9`) and is added to the `.slnx` under `/src/`.
+- [x] Solution builds with **0 warnings** (`TreatWarningsAsErrors=true`); `dotnet build src/Enigma.Cryptography.DataEncryption.Cli/Enigma.Cryptography.DataEncryption.Cli.csproj` succeeds.
+- [x] All existing tests still pass via `dotnet run --project src/UnitTests/UnitTests.csproj` (xUnit v3, not `dotnet test`).
+- [x] `enigma-encrypt --help`, `keygen --help`, `encrypt --help`, `decrypt --help` render the documented option sets; `keygen`/`encrypt` reject invalid `--algorithm`/`--method`/`--cipher`/`--rsa-size` tokens via `AcceptOnlyFromAmong`.
+- [x] End-to-end from the shell (built `enigma-encrypt` binary): a **password method** roundtrip — `encrypt --method pbkdf2 --in <plain> --out <enc> --password <pw>` then `decrypt --in <enc> --out <dec> --password <pw>` — produces `<dec>` byte-identical to `<plain>` and both commands exit `0`.
+- [x] End-to-end from the shell for a **key method** — `keygen --algorithm rsa --rsa-size 3072 --public pub.pem --private priv.pem` (exit `0`), then `encrypt --method rsa --key pub.pem --in <plain> --out <enc>` and `decrypt --key priv.pem --in <enc> --out <dec>` — roundtrips byte-identically, both exit `0`. (ML-KEM if PEM support confirmed in PHASE01; otherwise document the fallback.)
+- [x] Exit codes verified: success `0`; wrong password / wrong private key / a byte-corrupted ciphertext on `decrypt` returns `1` (via `DataDecryptionException`); a missing input file or an unsupported/corrupt header returns `2`; missing method-specific credential (`--password` for pbkdf2/argon2, `--key` for rsa/ml-kem) returns `2`.
+- [x] CLI contains no cryptographic or PEM logic — only parsing, console output, and exit-code mapping over Tools (`IKeyGenerationService` / `IDataEncryptionService`).
+- [x] README documents `enigma-encrypt` usage and per-RID `dotnet publish` for win-x64 / linux-x64 / osx-arm64.
+- [x] `docs/roadmap.md` FEATURE-003 row set to `DONE` and completion doc `docs/done/FEATURE-003.md` written.
 
 ## Risks / open items
 - **Hard dependency ordering.** FEATURE-001 and FEATURE-002 PHASE01 must land first; the exact Tools method signatures used by handlers (`GenerateAndSaveKeyPairAsync` / `EncryptFileAsync` / `DecryptFileAsync`) and `DataDecryptionException` are pinned in FEATURE-002 and consumed verbatim here.

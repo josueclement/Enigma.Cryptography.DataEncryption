@@ -9,4 +9,4 @@ Persistent registry of every tracked work item. Status vocabulary: `TODO`, `IN P
 | - PHASE01   | Tools library                                     | DONE   | (in FEATURE-002.md)      |
 | - PHASE02   | Desktop shell                                     | DONE   | (in FEATURE-002.md)      |
 | - PHASE03   | Desktop pages (Keys / Encrypt / Decrypt)          | DONE   | (in FEATURE-002.md)      |
-| FEATURE-003 | CLI app (enigma-encrypt)                          | TODO   | docs/plan/FEATURE-003.md |
+| FEATURE-003 | CLI app (enigma-encrypt)                          | DONE   | docs/plan/FEATURE-003.md |

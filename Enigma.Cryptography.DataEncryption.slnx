@@ -3,6 +3,7 @@
     <Project Path="src/Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj" />
     <Project Path="src/Enigma.Cryptography.DataEncryption.Tools/Enigma.Cryptography.DataEncryption.Tools.csproj" />
     <Project Path="src/Enigma.Cryptography.DataEncryption.Desktop/Enigma.Cryptography.DataEncryption.Desktop.csproj" />
+    <Project Path="src/Enigma.Cryptography.DataEncryption.Cli/Enigma.Cryptography.DataEncryption.Cli.csproj" />
     <Project Path="src/UnitTests/UnitTests.csproj" />
   </Folder>
 </Solution>
