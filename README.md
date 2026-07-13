@@ -233,3 +233,76 @@ await service.DecryptAsync(inputStream, outputStream, keyPair.Private);
 | Encapsulation length | 4 (Int32) | Length of the ML-KEM encapsulation |
 | Encapsulation | variable | ML-KEM encapsulation |
 | Encrypted data | variable | GCM-encrypted payload |
+
+---
+
+## Command line (`enigma-encrypt`)
+
+A cross-platform command-line front end (assembly `enigma-encrypt`) that exposes key generation, encryption, and decryption from the shell. It is a thin adapter over the library — the CLI only parses arguments, prints output, and maps results to script-friendly exit codes — so the binary format above is exactly what it reads and writes.
+
+### Commands
+
+**`keygen`** — generate an RSA or ML-KEM key pair and save it as PEM.
+
+| Option | Required | Description |
+|---|---|---|
+| `--algorithm` / `-a` | yes | `rsa` or `ml-kem` |
+| `--rsa-size` | no | RSA key size in bits: `2048`, `3072` (default), `4096`, `8192`. Ignored for `ml-kem`. |
+| `--public` | yes | output path for the public key (PEM, unencrypted) |
+| `--private` | yes | output path for the private key (PEM) |
+| `--password` | no | when set, the private key is encrypted (AES-256-CBC) |
+
+**`encrypt`** — encrypt a file.
+
+| Option | Required | Description |
+|---|---|---|
+| `--method` | yes | `pbkdf2`, `argon2`, `rsa`, or `ml-kem` |
+| `--cipher` | no | `aes` (default), `twofish`, `serpent`, or `camellia` (all GCM) |
+| `--in` | yes | input file path |
+| `--out` | yes | output file path (created/overwritten) |
+| `--password` | for `pbkdf2`/`argon2` | password to derive the key from |
+| `--iterations` | no | PBKDF2 iteration count (**PBKDF2 only**; ignored for other methods). Defaults to the library default. |
+| `--key` | for `rsa`/`ml-kem` | public key PEM path |
+
+**`decrypt`** — decrypt a file. The method and cipher are read from the file header, so there are no `--method`/`--cipher` options.
+
+| Option | Required | Description |
+|---|---|---|
+| `--in` | yes | input file path |
+| `--out` | yes | output file path (created/overwritten) |
+| `--password` | for password-based files | password (PBKDF2/Argon2) |
+| `--key` | for RSA/ML-KEM files | private key PEM path |
+| `--key-password` | no | password protecting an encrypted private key PEM |
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | success |
+| `1` | decryption/authentication failure — wrong password, wrong private key, or tampered ciphertext |
+| `2` | usage error, missing/unreadable file, corrupt or unsupported header, or any other failure |
+
+### Example
+
+```bash
+# Password-based (PBKDF2)
+enigma-encrypt encrypt --method pbkdf2 --in secret.txt --out secret.enc --password "s3cret"
+enigma-encrypt decrypt --in secret.enc --out secret.dec --password "s3cret"
+
+# Hybrid public-key (RSA)
+enigma-encrypt keygen --algorithm rsa --rsa-size 3072 --public pub.pem --private priv.pem
+enigma-encrypt encrypt --method rsa --key pub.pem --in secret.txt --out secret.enc
+enigma-encrypt decrypt --key priv.pem --in secret.enc --out secret.dec
+```
+
+### Building a native binary
+
+The CLI is published per runtime identifier (RID) as a self-contained executable:
+
+```bash
+dotnet publish src/Enigma.Cryptography.DataEncryption.Cli -c Release -r win-x64   --self-contained
+dotnet publish src/Enigma.Cryptography.DataEncryption.Cli -c Release -r linux-x64 --self-contained
+dotnet publish src/Enigma.Cryptography.DataEncryption.Cli -c Release -r osx-arm64 --self-contained
+```
+
+The produced `enigma-encrypt` (or `enigma-encrypt.exe` on Windows) is found under the project's `bin/Release/net10.0/<rid>/publish/` directory.

@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.DataEncryption.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:helpers="using:Enigma.Cryptography.DataEncryption.Desktop.Helpers"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="700"
+             x:Class="Enigma.Cryptography.DataEncryption.Desktop.Views.DecryptPageView"
+             x:DataType="vm:DecryptPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Decrypt" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Decrypt a file. The method and cipher are read from the file itself — just provide the matching credential."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Files -->
+      <carbon:SettingsCardExpander Header="Files"
+                                  Description="Select the encrypted file and where to save the decrypted result"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Input File"
+                              Text="{Binding InputFilePath}"
+                              PlaceholderText="Select the encrypted file..."
+                              helpers:FileDropHelper.IsEnabled="True"
+                              HasValidationError="{Binding InputFilePathHasError}"
+                              ValidationErrorMessage="Select an existing file">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Browse..." Command="{Binding BrowseInputCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:TextEditor Title="Output File"
+                              Text="{Binding OutputFilePath}"
+                              PlaceholderText="Select the decrypted output path..."
+                              helpers:FileDropHelper.IsEnabled="True"
+                              HasValidationError="{Binding OutputFilePathHasError}"
+                              ValidationErrorMessage="Required">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Browse..." Command="{Binding BrowseOutputCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Credential -->
+      <carbon:SettingsCardExpander Header="Credential"
+                                  Description="Provide the password (PBKDF2 / Argon2) or the private key (RSA / ML-KEM) the file was encrypted for"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Password"
+                              Text="{Binding Password}"
+                              PasswordChar="&#x2022;"
+                              PlaceholderText="Password (for PBKDF2 / Argon2 files)" />
+
+          <TextBlock Text="— or —" Opacity="0.6" HorizontalAlignment="Center" />
+
+          <editors:TextEditor Title="Private Key File"
+                              Text="{Binding PrivateKeyPath}"
+                              PlaceholderText="Private key PEM (for RSA / ML-KEM files)..."
+                              helpers:FileDropHelper.IsEnabled="True">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Browse..." Command="{Binding BrowsePrivateKeyCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:TextEditor Title="Private Key Password"
+                              Text="{Binding KeyPassword}"
+                              PasswordChar="&#x2022;"
+                              PlaceholderText="Only if the private key is password-protected" />
+
+          <TextBlock Text="Provide a password or a private key."
+                     Foreground="#D13438"
+                     IsVisible="{Binding HasCredentialError}" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Decrypt Button -->
+      <Button Content="Decrypt"
+              Command="{Binding DecryptCommand}"
+              HorizontalAlignment="Right"
+              Classes="accent" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

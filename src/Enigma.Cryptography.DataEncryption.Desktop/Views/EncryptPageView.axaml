@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.DataEncryption.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:helpers="using:Enigma.Cryptography.DataEncryption.Desktop.Helpers"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="700"
+             x:Class="Enigma.Cryptography.DataEncryption.Desktop.Views.EncryptPageView"
+             x:DataType="vm:EncryptPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Encrypt" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Encrypt a file with a password (PBKDF2 / Argon2) or a public key (RSA / ML-KEM)."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Files -->
+      <carbon:SettingsCardExpander Header="Files"
+                                  Description="Select the file to encrypt and where to save the result"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Input File"
+                              Text="{Binding InputFilePath}"
+                              PlaceholderText="Select the file to encrypt..."
+                              helpers:FileDropHelper.IsEnabled="True"
+                              HasValidationError="{Binding InputFilePathHasError}"
+                              ValidationErrorMessage="Select an existing file">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Browse..." Command="{Binding BrowseInputCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:TextEditor Title="Output File"
+                              Text="{Binding OutputFilePath}"
+                              PlaceholderText="Select the encrypted output path..."
+                              helpers:FileDropHelper.IsEnabled="True"
+                              HasValidationError="{Binding OutputFilePathHasError}"
+                              ValidationErrorMessage="Required">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Browse..." Command="{Binding BrowseOutputCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Algorithm -->
+      <carbon:SettingsCardExpander Header="Algorithm"
+                                  Description="Choose the cipher and the key-derivation / key-exchange method"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Cipher" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding CipherOptions}"
+                    SelectedIndex="{Binding SelectedCipherIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Method" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding MethodOptions}"
+                    SelectedIndex="{Binding SelectedMethodIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Password (PBKDF2 / Argon2) -->
+      <carbon:SettingsCardExpander Header="Password"
+                                  Description="The password used to derive the encryption key"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowPasswordParams}">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Password"
+                              Text="{Binding Password}"
+                              PasswordChar="&#x2022;"
+                              PlaceholderText="Enter password"
+                              HasValidationError="{Binding PasswordHasError}"
+                              ValidationErrorMessage="Required" />
+          <editors:TextEditor Title="Confirm Password"
+                              Text="{Binding ConfirmPassword}"
+                              PasswordChar="&#x2022;"
+                              PlaceholderText="Confirm password"
+                              HasValidationError="{Binding HasPasswordMismatch}"
+                              ValidationErrorMessage="{Binding PasswordMismatchMessage}" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- PBKDF2 parameters -->
+      <carbon:SettingsCardExpander Header="PBKDF2 Parameters"
+                                  Description="Iteration count for key derivation"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowPbkdf2Params}">
+        <editors:TextEditor Title="Iterations"
+                            Text="{Binding Pbkdf2IterationsText}"
+                            PlaceholderText="600000"
+                            HasValidationError="{Binding Pbkdf2IterationsHasError}"
+                            ValidationErrorMessage="Enter a positive whole number" />
+      </carbon:SettingsCardExpander>
+
+      <!-- Argon2 parameters -->
+      <carbon:SettingsCardExpander Header="Argon2 Parameters"
+                                  Description="Iterations, parallelism and memory cost (as a power of two)"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowArgon2Params}">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Iterations"
+                              Text="{Binding Argon2IterationsText}"
+                              PlaceholderText="10"
+                              HasValidationError="{Binding Argon2IterationsHasError}"
+                              ValidationErrorMessage="Enter a positive whole number" />
+          <editors:TextEditor Title="Parallelism"
+                              Text="{Binding Argon2ParallelismText}"
+                              PlaceholderText="4"
+                              HasValidationError="{Binding Argon2ParallelismHasError}"
+                              ValidationErrorMessage="Enter a positive whole number" />
+          <editors:TextEditor Title="Memory (power of two)"
+                              Text="{Binding Argon2MemoryText}"
+                              PlaceholderText="16"
+                              HasValidationError="{Binding Argon2MemoryHasError}"
+                              ValidationErrorMessage="Enter a positive whole number" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Public key (RSA / ML-KEM) -->
+      <carbon:SettingsCardExpander Header="Public Key"
+                                  Description="The PEM public key used to protect the file"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowPublicKey}">
+        <editors:TextEditor Title="Public Key File"
+                            Text="{Binding PublicKeyPath}"
+                            PlaceholderText="Select the recipient's public key..."
+                            helpers:FileDropHelper.IsEnabled="True"
+                            HasValidationError="{Binding PublicKeyPathHasError}"
+                            ValidationErrorMessage="Select an existing PEM public key">
+          <editors:TextEditor.ActionContent>
+            <Button Content="Browse..." Command="{Binding BrowsePublicKeyCommand}"
+                    Classes="borderless" Padding="4,2" />
+          </editors:TextEditor.ActionContent>
+        </editors:TextEditor>
+      </carbon:SettingsCardExpander>
+
+      <!-- Encrypt Button -->
+      <Button Content="Encrypt"
+              Command="{Binding EncryptCommand}"
+              HorizontalAlignment="Right"
+              Classes="accent" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
