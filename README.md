@@ -1,12 +1,17 @@
 # Enigma.Cryptography.DataEncryption
 
+[![NuGet](https://img.shields.io/nuget/v/Enigma.Cryptography.DataEncryption.svg)](https://www.nuget.org/packages/Enigma.Cryptography.DataEncryption)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
 A .NET library built on top of [`Enigma.Cryptography`](https://www.nuget.org/packages/Enigma.Cryptography) that provides stream-based encryption and decryption services.
 
 All services share the same `Stream`-in / `Stream`-out API with optional `IProgress<int>` and `CancellationToken` support. Every encrypted blob starts with a binary header that embeds all parameters needed for decryption (cipher, KDF settings, nonce, etc.), so no out-of-band metadata is required.
 
+> **What's new in 1.3** — upgraded to `Enigma.Cryptography` 5.0.0 and added a `net10.0` target (backward-compatible with data produced by earlier versions). See the [release notes](RELEASENOTES.md).
+
 ## Target frameworks
 
-`netstandard2.0`, `net8.0`
+`netstandard2.0`, `net8.0`, `net10.0`
 
 ## Available services
 

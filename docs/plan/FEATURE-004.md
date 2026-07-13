@@ -1,6 +1,6 @@
 # FEATURE-004 — Upgrade Enigma.Cryptography 5.0.0, modernize solution config, release library + Desktop app (v1.3.0)
 
-**Status:** IN PROGRESS (PHASE03)
+**Status:** IN PROGRESS (PHASE04)
 **Type:** FEATURE (4 phases)
 **Branches (created at /build time, from current HEAD):** `feature/feature-004-phase01-solution-config`, `feature/feature-004-phase02-enigma-5-upgrade`, `feature/feature-004-phase03-library-release`, `feature/feature-004-phase04-desktop-release`
 
@@ -79,11 +79,11 @@ Files: `Enigma.Cryptography.DataEncryption.csproj`; `RELEASENOTES.md`; `README.m
 - **Print** the pack/tag/push runbook (Release build+test → merge to `main` → tag `1.3.0` → `dotnet pack` library only → `dotnet nuget push`). Do **not** run it. API key never committed/echoed.
 
 Acceptance criteria:
-- [ ] Library TFMs, `<Version>1.3.0`, `<PackageReleaseNotes>`, `GeneratePackageOnBuild=false` set.
-- [ ] `dotnet build -c Release` + `dotnet pack -c Release` clean; the nupkg carries all three TFMs and embeds README + LICENSE.
-- [ ] README badges (NuGet + License) + what's-new callout + updated TFM line present; RELEASENOTES v1.3.0 section (Dependencies/Compatibility/Breaking) present; `docs/RELEASE.md` created.
-- [ ] The pack/tag/push runbook is printed to the console (not executed); tag format is bare `1.3.0`.
-- [ ] Roadmap + PHASE03 status DONE; `docs/done/FEATURE-004-PHASE03.md` written.
+- [x] Library TFMs, `<Version>1.3.0`, `<PackageReleaseNotes>`, `GeneratePackageOnBuild=false` set. (TFMs `netstandard2.0;net8.0;net10.0`; PackageReleaseNotes mirrors RELEASENOTES top, ends "See RELEASENOTES.md…".)
+- [x] `dotnet build -c Release` + `dotnet pack -c Release` clean; the nupkg carries all three TFMs and embeds README + LICENSE. (Build 0W/0E; nupkg carries `lib/netstandard2.0`+`net8.0`+`net10.0`, README.md, LICENSE.md; nuspec version 1.3.0, dep `Enigma.Cryptography 5.0.0`.)
+- [x] README badges (NuGet + License) + what's-new callout + updated TFM line present; RELEASENOTES v1.3.0 section (Dependencies/Compatibility/Breaking) present; `docs/RELEASE.md` created. (Downloads badge omitted per scope.)
+- [x] The pack/tag/push runbook is printed to the console (not executed); tag format is bare `1.3.0`. (Printed at end of PHASE03 build; nothing executed.)
+- [x] Roadmap + PHASE03 status DONE; `docs/done/FEATURE-004-PHASE03.md` written.
 
 ### PHASE04 — Desktop app release v1.3.0 (icon + MSI profile)
 Files: Desktop `.csproj`; new `Assets/app.ico`; possibly `Helpers/AppIconHelper.cs`; new `msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json`; `RELEASENOTES.md`; `README.md`.
