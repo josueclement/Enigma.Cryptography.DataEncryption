@@ -18,7 +18,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task RoundTrip_Aes256Gcm()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -37,7 +37,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task RoundTrip_Twofish256Gcm()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -56,7 +56,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task RoundTrip_Serpent256Gcm()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -75,7 +75,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task RoundTrip_Camellia256Gcm()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -94,7 +94,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task WrongKey_ThrowsInvalidOperationException()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
         var otherKeyPair = mlKem.GenerateKeyPair();
 
@@ -114,7 +114,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task ComputeKeyFingerprint_Returns16Bytes()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -132,7 +132,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task EmptyData_RoundTrip()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -151,7 +151,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task DecryptAsync_UnsupportedVersion_ThrowsInvalidDataException()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();
@@ -174,7 +174,7 @@ public class MLKemDataEncryptionServiceTests
     public async Task GoldenBlob_V2_DecryptsSuccessfully()
     {
         var ct = TestContext.Current.CancellationToken;
-        var mlKem = new MLKemServiceFactory().CreateKem1024();
+        var mlKem = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = mlKem.GenerateKeyPair();
 
         var service = new MLKemDataEncryptionService();

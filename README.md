@@ -1,12 +1,17 @@
 # Enigma.Cryptography.DataEncryption
 
+[![NuGet](https://img.shields.io/nuget/v/Enigma.Cryptography.DataEncryption.svg)](https://www.nuget.org/packages/Enigma.Cryptography.DataEncryption)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
 A .NET library built on top of [`Enigma.Cryptography`](https://www.nuget.org/packages/Enigma.Cryptography) that provides stream-based encryption and decryption services.
 
 All services share the same `Stream`-in / `Stream`-out API with optional `IProgress<int>` and `CancellationToken` support. Every encrypted blob starts with a binary header that embeds all parameters needed for decryption (cipher, KDF settings, nonce, etc.), so no out-of-band metadata is required.
 
+> **What's new in 1.3** — upgraded to `Enigma.Cryptography` 5.0.0 and added a `net10.0` target (backward-compatible with data produced by earlier versions). See the [release notes](RELEASENOTES.md).
+
 ## Target frameworks
 
-`netstandard2.0`, `net8.0`
+`netstandard2.0`, `net8.0`, `net10.0`
 
 ## Available services
 
@@ -208,7 +213,7 @@ Post-quantum hybrid encryption using ML-KEM-1024 (NIST FIPS 203) for key encapsu
 ### Usage
 
 ```csharp
-var mlKem = new MLKemServiceFactory().CreateKem1024();
+var mlKem = new MLKemServiceFactory().CreateKem1024Service();
 var keyPair = mlKem.GenerateKeyPair();
 
 var service = new MLKemDataEncryptionService();
@@ -306,3 +311,21 @@ dotnet publish src/Enigma.Cryptography.DataEncryption.Cli -c Release -r osx-arm6
 ```
 
 The produced `enigma-encrypt` (or `enigma-encrypt.exe` on Windows) is found under the project's `bin/Release/net10.0/<rid>/publish/` directory.
+
+---
+
+## Desktop application (Enigma Data Encryption)
+
+A graphical desktop front end (Avalonia) that exposes key generation, encryption, and decryption in a windowed UI. Like the CLI, it is a thin front end over the library — it reads and writes exactly the binary format documented above.
+
+### Installing (Windows)
+
+A Windows installer is produced from the WixSharp MSI profile under `msiProfiles/` (`EnigmaDataEncryption.msiprofile.1.3.0.json`). The MSI is **framework-dependent**, so the target machine needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed. It installs per-machine and adds **Enigma Data Encryption** shortcuts to the Desktop and the Start menu.
+
+### Running from source
+
+```bash
+dotnet run --project src/Enigma.Cryptography.DataEncryption.Desktop
+```
+
+The build output executable is `EnigmaDataEncryption.exe`.

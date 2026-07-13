@@ -29,7 +29,7 @@ public sealed class KeyGenerationService : IKeyGenerationService
         {
             // ML-KEM is fixed to level 1024 — the only level the core MLKemDataEncryptionService uses.
             KeyAlgorithm.Rsa => _publicKeyServiceFactory.CreateRsaService().GenerateKeyPair((int)rsaKeySize),
-            KeyAlgorithm.MlKem => _mlKemServiceFactory.CreateKem1024().GenerateKeyPair(),
+            KeyAlgorithm.MlKem => _mlKemServiceFactory.CreateKem1024Service().GenerateKeyPair(),
             _ => throw new ArgumentOutOfRangeException(nameof(algorithm), algorithm, "Unsupported key algorithm.")
         };
 

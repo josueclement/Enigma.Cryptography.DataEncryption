@@ -119,7 +119,7 @@ public class MLKemDataEncryptionService
         if (publicKey is null) throw new ArgumentNullException(nameof(publicKey));
         if (!Enum.IsDefined(typeof(Cipher), cipher)) throw new ArgumentOutOfRangeException(nameof(cipher));
 
-        var mlKemService = new MLKemServiceFactory().CreateKem1024();
+        var mlKemService = new MLKemServiceFactory().CreateKem1024Service();
 
         // Get block cipher service from cipher enum
         var bcs = CipherUtils.GetBlockCipherService(cipher, CryptoHelpers.BcsFactory, CryptoHelpers.BcsEngineFactory);
@@ -244,7 +244,7 @@ public class MLKemDataEncryptionService
         var bcs = CipherUtils.GetBlockCipherService(cipher, CryptoHelpers.BcsFactory, CryptoHelpers.BcsEngineFactory);
 
         // Decapsulate secret key using private key
-        var mlKemService = new MLKemServiceFactory().CreateKem1024();
+        var mlKemService = new MLKemServiceFactory().CreateKem1024Service();
         var secret = mlKemService.Decapsulate(encapsulation, privateKey);
 
         try
