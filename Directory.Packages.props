@@ -1,0 +1,59 @@
+<Project>
+
+  <!-- Central Package Management: every PackageReference version in the solution is pinned
+       here so shared dependencies cannot drift between projects. Projects reference packages
+       WITHOUT a Version attribute (<PackageReference Include="Foo" />); the version comes from
+       the matching <PackageVersion> below. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Kept OFF deliberately: enabling transitive pinning forces an NU1605 downgrade on
+         Microsoft.Extensions.DependencyInjection.Abstractions (8.0.2) pulled transitively by
+         Microsoft.Extensions.Hosting 10.x. -->
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Core crypto dependency (library, Tools, Desktop, UnitTests). Bumped to 5.0.0 in FEATURE-004 PHASE02. -->
+  <ItemGroup>
+    <PackageVersion Include="Enigma.Cryptography" Version="4.3.0" />
+  </ItemGroup>
+
+  <!-- Microsoft.Extensions.* — these are DISTINCT package ids deliberately on different majors
+       (Hosting 10.x, DI 9.x, DI.Abstractions 8.x); they coexist fine under CPM. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.9" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.8" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+
+  <!-- CLI -->
+  <ItemGroup>
+    <PackageVersion Include="System.CommandLine" Version="2.0.9" />
+  </ItemGroup>
+
+  <!-- Desktop (Avalonia) — version-coupled ecosystem: bump Avalonia, Carbon, Phosphor and
+       CommunityToolkit.Mvvm TOGETHER, never one package at a time. Mixing versions within the
+       set breaks the build, so the whole group is held back until it moves as a unit. -->
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="12.0.5" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.0.5" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.0.5" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Carbon.Avalonia.Desktop" Version="0.2.0" />
+    <PackageVersion Include="PhosphorIconsAvalonia" Version="1.2.0" />
+  </ItemGroup>
+
+  <!-- Desktop — standalone versions, NOT part of the coupled Avalonia set (moves independently). -->
+  <ItemGroup>
+    <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+    <PackageVersion Include="NLog" Version="6.1.3" />
+    <PackageVersion Include="NLog.Extensions.Logging" Version="6.1.3" />
+  </ItemGroup>
+
+  <!-- Tests (xUnit v3 on the Microsoft Testing Platform) -->
+  <ItemGroup>
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+  </ItemGroup>
+
+</Project>

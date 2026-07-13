@@ -3,12 +3,7 @@
     <PropertyGroup>
         <OutputType>Library</OutputType>
         <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
-        <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
-        <LangVersion>14</LangVersion>
-        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-        <Authors>Josué Clément</Authors>
-        <Copyright>Copyright © 2026 Josué Clément</Copyright>
         <PackageId>Enigma.Cryptography.DataEncryption</PackageId>
         <Title>Enigma.Cryptography.DataEncryption</Title>
         <Version>1.2.0</Version>
@@ -29,7 +24,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Enigma.Cryptography" Version="4.3.0" />
+        <PackageReference Include="Enigma.Cryptography" />
     </ItemGroup>
 
 </Project>

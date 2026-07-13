@@ -1,6 +1,6 @@
 # FEATURE-004 — Upgrade Enigma.Cryptography 5.0.0, modernize solution config, release library + Desktop app (v1.3.0)
 
-**Status:** TODO
+**Status:** IN PROGRESS (PHASE01)
 **Type:** FEATURE (4 phases)
 **Branches (created at /build time, from current HEAD):** `feature/feature-004-phase01-solution-config`, `feature/feature-004-phase02-enigma-5-upgrade`, `feature/feature-004-phase03-library-release`, `feature/feature-004-phase04-desktop-release`
 
@@ -47,12 +47,12 @@ Files: new root `Directory.Build.props`, `Directory.Packages.props`, `.editorcon
 - **Style adoption:** full house `.editorconfig` with `generated_code = true` exemptions for generated/designer files. **Trial-build Desktop first** to size fallout; fix hand-written violations; **report the count**. If Avalonia fallout is large, split into sub-phases (config vs fixes). No `global.json`.
 
 Acceptance criteria:
-- [ ] `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig` created at the solution root; CPM on; transitive pinning off.
-- [ ] Every csproj references packages **without** a `Version` attribute; all versions centralized; coupled Avalonia set grouped; `AvaloniaUI.DiagnosticsSupport` on its own line with its conditional assets intact.
-- [ ] Shared props (LangVersion/Nullable/TWAE/EnforceCodeStyleInBuild/Authors/Copyright) live only in `Directory.Build.props`; redundant per-csproj copies removed.
-- [ ] `dotnet build` (Debug) → **0 warnings / 0 errors**; `dotnet run --project src/UnitTests/UnitTests.csproj` → 64 pass.
-- [ ] The number of style violations fixed is reported in the completion doc.
-- [ ] Roadmap + this file's PHASE01 status set to DONE; `docs/done/FEATURE-004-PHASE01.md` written.
+- [x] `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig` created at the solution root; CPM on; transitive pinning off.
+- [x] Every csproj references packages **without** a `Version` attribute; all versions centralized; coupled Avalonia set grouped; `AvaloniaUI.DiagnosticsSupport` on its own line with its conditional assets intact.
+- [x] Shared props (LangVersion/Nullable/TWAE/EnforceCodeStyleInBuild/Authors/Copyright) live only in `Directory.Build.props`; redundant per-csproj copies removed.
+- [x] `dotnet build` (Debug) → **0 warnings / 0 errors**; `dotnet run --project src/UnitTests/UnitTests.csproj` → 64 pass.
+- [x] The number of style violations fixed is reported in the completion doc. (1 — IDE0040 in `Desktop/Program.cs`.)
+- [x] Roadmap + this file's PHASE01 status set to DONE; `docs/done/FEATURE-004-PHASE01.md` written.
 
 ### PHASE02 — Upgrade Enigma.Cryptography 4.3.0 → 5.0.0
 Files: `Directory.Packages.props` (bump); `MLKemDataEncryptionService.cs`, `KeyGenerationService.cs`, `MLKemDataEncryptionServiceTests.cs`; new golden-vector + smoke tests in `UnitTests`.

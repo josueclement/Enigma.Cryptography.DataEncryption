@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Build the library
-dotnet build Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj
+dotnet build src/Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj
 
 # Run the unit tests (xUnit v3 — uses dotnet run, not dotnet test)
-dotnet run --project UnitTests/UnitTests.csproj
+dotnet run --project src/UnitTests/UnitTests.csproj
 
 # Pack the NuGet package
-dotnet pack Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj
+dotnet pack src/Enigma.Cryptography.DataEncryption/Enigma.Cryptography.DataEncryption.csproj
 ```
 
 ## Architecture
