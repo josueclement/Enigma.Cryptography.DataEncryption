@@ -1,6 +1,6 @@
 # FEATURE-004 — Upgrade Enigma.Cryptography 5.0.0, modernize solution config, release library + Desktop app (v1.3.0)
 
-**Status:** IN PROGRESS (PHASE01)
+**Status:** IN PROGRESS (PHASE03)
 **Type:** FEATURE (4 phases)
 **Branches (created at /build time, from current HEAD):** `feature/feature-004-phase01-solution-config`, `feature/feature-004-phase02-enigma-5-upgrade`, `feature/feature-004-phase03-library-release`, `feature/feature-004-phase04-desktop-release`
 
@@ -64,11 +64,11 @@ Files: `Directory.Packages.props` (bump); `MLKemDataEncryptionService.cs`, `KeyG
 - **Version gate:** if a golden vector fails, a KDF default changed, or BC moved in a consumer-breaking way → **STOP and escalate to the customer** (may require 2.0.0 + a loud breaking note instead of 1.3.0).
 
 Acceptance criteria:
-- [ ] `Enigma.Cryptography` = 5.0.0 centrally; all `CreateKem1024Service()` call sites compile.
-- [ ] `dotnet build` clean across all projects (incl. CLI, which is upgraded but not released).
-- [ ] Golden-vector decrypt tests (Argon2 + PBKDF2, incl. non-ASCII password) pass; the smoke round-trip passes; all 64 prior tests still pass.
-- [ ] KDF-default findings and the BouncyCastle delta are recorded (for RELEASENOTES); no unaddressed backward-compat break.
-- [ ] Roadmap + PHASE02 status DONE; `docs/done/FEATURE-004-PHASE02.md` written.
+- [x] `Enigma.Cryptography` = 5.0.0 centrally; all `CreateKem1024Service()` call sites compile. (12 sites renamed: 2 + 1 + 9.)
+- [x] `dotnet build` clean across all projects (incl. CLI, which is upgraded but not released). (Debug solution build → 0 warnings / 0 errors.)
+- [x] Golden-vector decrypt tests (Argon2 + PBKDF2, incl. non-ASCII password) pass; the smoke round-trip passes; all 64 prior tests still pass. (70 total pass; 4 golden + 2 smoke net-new.)
+- [x] KDF-default findings and the BouncyCastle delta are recorded (for RELEASENOTES); no unaddressed backward-compat break. (Argon2id/v19 + PBKDF2 PRF defaults unchanged — proven by golden vectors; BouncyCastle 2.6.2 → 2.6.2, no change.)
+- [x] Roadmap + PHASE02 status DONE; `docs/done/FEATURE-004-PHASE02.md` written.
 
 ### PHASE03 — Library release v1.3.0 (NuGet)
 Files: `Enigma.Cryptography.DataEncryption.csproj`; `RELEASENOTES.md`; `README.md`; new `docs/RELEASE.md`.

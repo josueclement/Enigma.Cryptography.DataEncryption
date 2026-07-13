@@ -12,9 +12,9 @@
     <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
-  <!-- Core crypto dependency (library, Tools, Desktop, UnitTests). Bumped to 5.0.0 in FEATURE-004 PHASE02. -->
+  <!-- Core crypto dependency (library, Tools, Desktop, UnitTests). Bumped 4.3.0 -> 5.0.0 in FEATURE-004 PHASE02. -->
   <ItemGroup>
-    <PackageVersion Include="Enigma.Cryptography" Version="4.3.0" />
+    <PackageVersion Include="Enigma.Cryptography" Version="5.0.0" />
   </ItemGroup>
 
   <!-- Microsoft.Extensions.* — these are DISTINCT package ids deliberately on different majors

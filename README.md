@@ -208,7 +208,7 @@ Post-quantum hybrid encryption using ML-KEM-1024 (NIST FIPS 203) for key encapsu
 ### Usage
 
 ```csharp
-var mlKem = new MLKemServiceFactory().CreateKem1024();
+var mlKem = new MLKemServiceFactory().CreateKem1024Service();
 var keyPair = mlKem.GenerateKeyPair();
 
 var service = new MLKemDataEncryptionService();
