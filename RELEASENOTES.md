@@ -19,6 +19,13 @@ Cross-version decryption is **verified on .NET**: the golden-vector tests run on
 
 One narrow path is **documented but not exercised** in this release's test environment: data that was encrypted with **PBKDF2** using a **non-ASCII password** by a **pre-5.0.0 build running on the `netstandard2.0` / .NET Framework target**. The UTF-8 handling of the password on that legacy runtime path was not re-verified here. If you have such data, verify a decrypt round-trip before relying on it.
 
+### Desktop application
+
+- First packaged, installable release of the **Enigma Data Encryption** desktop app (Avalonia), versioned and shipped **together with the library** at 1.3.0 under one bare-SemVer tag.
+- Ships with a real embedded application icon (accent badge + Phosphor lock glyph) and a WixSharp MSI installer profile (`msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json`, `PerMachine`, `High` compression).
+- The build output assembly/executable is now **`EnigmaDataEncryption.exe`**; the NLog log file follows as `EnigmaDataEncryption.log` (via `${processname}`).
+- The MSI is **framework-dependent** — the target machine needs the **.NET 10 Desktop Runtime** installed.
+
 ## v1.2.0
 
 ### Security Improvements

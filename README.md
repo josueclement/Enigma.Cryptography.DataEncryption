@@ -311,3 +311,21 @@ dotnet publish src/Enigma.Cryptography.DataEncryption.Cli -c Release -r osx-arm6
 ```
 
 The produced `enigma-encrypt` (or `enigma-encrypt.exe` on Windows) is found under the project's `bin/Release/net10.0/<rid>/publish/` directory.
+
+---
+
+## Desktop application (Enigma Data Encryption)
+
+A graphical desktop front end (Avalonia) that exposes key generation, encryption, and decryption in a windowed UI. Like the CLI, it is a thin front end over the library — it reads and writes exactly the binary format documented above.
+
+### Installing (Windows)
+
+A Windows installer is produced from the WixSharp MSI profile under `msiProfiles/` (`EnigmaDataEncryption.msiprofile.1.3.0.json`). The MSI is **framework-dependent**, so the target machine needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed. It installs per-machine and adds **Enigma Data Encryption** shortcuts to the Desktop and the Start menu.
+
+### Running from source
+
+```bash
+dotnet run --project src/Enigma.Cryptography.DataEncryption.Desktop
+```
+
+The build output executable is `EnigmaDataEncryption.exe`.

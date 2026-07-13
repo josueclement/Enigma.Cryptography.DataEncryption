@@ -1,6 +1,6 @@
 # FEATURE-004 — Upgrade Enigma.Cryptography 5.0.0, modernize solution config, release library + Desktop app (v1.3.0)
 
-**Status:** IN PROGRESS (PHASE04)
+**Status:** DONE (all 4 phases complete)
 **Type:** FEATURE (4 phases)
 **Branches (created at /build time, from current HEAD):** `feature/feature-004-phase01-solution-config`, `feature/feature-004-phase02-enigma-5-upgrade`, `feature/feature-004-phase03-library-release`, `feature/feature-004-phase04-desktop-release`
 
@@ -85,20 +85,20 @@ Acceptance criteria:
 - [x] The pack/tag/push runbook is printed to the console (not executed); tag format is bare `1.3.0`. (Printed at end of PHASE03 build; nothing executed.)
 - [x] Roadmap + PHASE03 status DONE; `docs/done/FEATURE-004-PHASE03.md` written.
 
-### PHASE04 — Desktop app release v1.3.0 (icon + MSI profile)
-Files: Desktop `.csproj`; new `Assets/app.ico`; possibly `Helpers/AppIconHelper.cs`; new `msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json`; `RELEASENOTES.md`; `README.md`.
+### PHASE04 — Desktop app release v1.3.0 (icon + MSI profile) — DONE
+Files: Desktop `.csproj`; new `Assets/app.ico`; new `msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json`; `RELEASENOTES.md`; `README.md`. (Icon generated here via a throwaway SkiaSharp tool from the genuine Phosphor `lock-key-fill.svg`; `AppIconHelper.cs` left unchanged.)
 - **Icon:** composite the accent rounded-square + white `IconType.fill` `lock_key` glyph into a multi-res `.ico` (16-256) under `Assets/`; set `<ApplicationIcon>`; accent color derived from the app's Fluent/Carbon accent (customer can tweak). Generate on Windows via the background-extended `AppIconHelper`, or ImageMagick/rsvg from `lock-key-fill.svg`. **DoD fallback:** if the `.ico` cannot be produced in the build environment, mark PHASE04 **blocked** and hand icon generation to the customer — do not leave acceptance silently unmet.
 - Desktop csproj: `<AssemblyName>EnigmaDataEncryption</AssemblyName>`, `<Version>1.3.0`, add `<Company>`; leave `<RootNamespace>`. Record in the done doc that the NLog log becomes `EnigmaDataEncryption.log` (via `${processname}`) — expected, no config edit.
 - MSI profile (JSON only, **framework-dependent**): `appName="Enigma Data Encryption"`, `installPath=%ProgramFiles%\Enigma Data Encryption`, `scope=PerMachine`, `version=1.3.0`, **new `upgradeCode` + new `productId`** (first profile — both generated locally via `uuidgen`/`[guid]::NewGuid()`), `manufacturer=Josué Clément`, `productIcon=Assets\app.ico`, `compression=High`, shortcuts `%Desktop%` + `%ProgramMenu%` → `[INSTALLDIR]\EnigmaDataEncryption.exe`, `releasePath=…\bin\Release\net10.0`. Generate via the dotnet-release skill for the authoritative field schema.
 - RELEASENOTES: app note (first packaged/installable release at 1.3.0, ships with the library). README: add a "Desktop app" section (what it is, install via the MSI, the .NET 10 Desktop Runtime prerequisite) mirroring the CLI section.
 
 Acceptance criteria:
-- [ ] `dotnet build -c Release` clean; the built `EnigmaDataEncryption.exe` embeds the icon **or** PHASE04 is explicitly marked blocked per the icon fallback.
-- [ ] Desktop csproj has `AssemblyName=EnigmaDataEncryption`, `Version=1.3.0`, `Company`; `RootNamespace` unchanged.
-- [ ] `msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json` is valid JSON honoring the GUID contract (new `upgradeCode` + `productId`, distinct GUIDs; `targetPath` uses the assembly output name).
-- [ ] README "Desktop app" section + RELEASENOTES app note added.
-- [ ] Customer verifies GUI launch on Windows (WSL2 lacks `libfontconfig` — documented caveat, not a blocker).
-- [ ] Roadmap + PHASE04 status DONE; `docs/done/FEATURE-004-PHASE04.md` written; FEATURE-004 base row flips to DONE.
+- [x] `dotnet build -c Release` clean; the built `EnigmaDataEncryption.exe` embeds the icon. (Solution Release build 0W/0E; the `win-x64` PE apphost `EnigmaDataEncryption.exe` embeds all 7 icon PNG frames — icon produced here, not blocked.)
+- [x] Desktop csproj has `AssemblyName=EnigmaDataEncryption`, `Version=1.3.0`, `Company`; `RootNamespace` unchanged. (`<RootNamespace>` never present → still defaults to the project name.)
+- [x] `msiProfiles/EnigmaDataEncryption.msiprofile.1.3.0.json` is valid JSON honoring the GUID contract (new `upgradeCode` + `productId`, distinct GUIDs; `targetPath` uses the assembly output name). (`upgradeCode 8caf7fc5-…`, `productId 56def162-…`, distinct; shortcuts target `[INSTALLDIR]\EnigmaDataEncryption.exe`.)
+- [x] README "Desktop app" section + RELEASENOTES app note added.
+- [~] Customer verifies GUI launch on Windows (WSL2 lacks `libfontconfig` — documented caveat, not a blocker). **Pending customer** — cannot run the Avalonia GUI in this WSL2 environment; documented caveat, does not block DONE.
+- [x] Roadmap + PHASE04 status DONE; `docs/done/FEATURE-004-PHASE04.md` written; FEATURE-004 base row flips to DONE.
 
 ## Risks / open items
 - **KDF-default drift (PHASE02, highest):** a changed 5.0.0 Argon2/PBKDF2 default silently breaks old files; golden vectors catch it and gate the version (escalate to 2.0.0 if triggered).
